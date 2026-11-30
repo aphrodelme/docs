@@ -8,7 +8,6 @@
 | Monthly plan | 49,500 credits over 30 days for 99 USDG, 1,200 checks a minute | Aphrodel treasury |
 | Merchant payments | 0.2% of each forward | Aphrodel treasury |
 | Data call pack | 1,000 calls for 1 USDG | Aphrodel treasury |
-| Data call without a key | $0.001 per call | Aphrodel treasury |
 | Data provider payments | 1% of each forward | Aphrodel treasury |
 | Gas | Robinhood Chain gas in ETH, paid by whoever sends the transaction | |
 

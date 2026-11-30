@@ -34,7 +34,7 @@ const ok = await verifyDataResponse(answer, { signer: DATA_SIGNER, chainId: 4663
 
 - A pack: 1,000 calls for 1 USDG, bought from [aphrodel.me/data](https://aphrodel.me/data) or `POST /v1/data/packs` over
   x402. The calls go onto your API key.
-- Per call without a key: $0.001 over x402, answered on the same request.
+- Without a key: the 402 offers the same pack; paying it answers the request and issues a key holding the remaining calls.
 
 ## From an MCP client
 
