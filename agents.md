@@ -84,8 +84,8 @@ const p = await preflight(publicClient, module, signer, [
 if (!p.ok) console.log(p.results.find((r) => !r.ok)?.sentence);
 ```
 
-The same run is in [Dashboard, Preflight](https://aphrodel.me/dashboard/preflight) and in the MCP tool
-`aphrodel_preflight`.
+The same run is under "Test a payment" in [Dashboard, Agents](https://aphrodel.me/dashboard/agents), and in the MCP
+tool `aphrodel_preflight`.
 
 ## Ask the owner for more room
 
