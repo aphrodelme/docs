@@ -9,7 +9,8 @@
 | Merchant payments | 0.2% of each forward | Aphrodel treasury |
 | Data call pack | 1,000 calls for 1 USDG | Aphrodel treasury |
 | Data provider payments | 1% of each forward | Aphrodel treasury |
+| Policy template sale | 20% of each sale; 80% goes to the creator | Aphrodel treasury |
 | Gas | Robinhood Chain gas in ETH, paid by whoever sends the transaction | |
 
 All USDG prices are read live from `GET https://api.aphrodel.me/v1/pricing`, `/v1/x402/supported`,
-`/v1/data/x402/supported` and the contracts (`AphrodelAttestor.fee()`, each factory's fee).
+`/v1/data/x402/supported`, `/v1/community/config` and the contracts (`AphrodelAttestor.fee()`, each factory's fee).

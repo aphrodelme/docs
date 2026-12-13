@@ -67,3 +67,48 @@ const consent = await signSessionConsent(signer, { chainId: 4663, module, accoun
 const data = operatorCalls.openSession(agentId, signer.address, policy, consent);
 // submit `data` to the module from the Safe (execTransaction)
 ```
+
+## Check a payment before it is signed
+
+`preflight()` runs what an agent is about to do against its session at the current block: 1 to 10 steps (a top up, an
+allowed call, an x402 payment), simulated together from the session signer, so a top up counts toward the day's cap
+before the payment that follows it. Each step comes back with the rule that would refuse it, in a sentence. Nothing is
+signed or sent and no key is needed, so a merchant can preflight a payer's signer too.
+
+```ts
+import { preflight } from "@aphrodel/sdk";
+
+const p = await preflight(publicClient, module, signer, [
+  { kind: "pay", token: USDG, amount: 500_000n, payTo: merchant },
+]);
+if (!p.ok) console.log(p.results.find((r) => !r.ok)?.sentence);
+```
+
+The same run is in [Dashboard, Preflight](https://aphrodel.me/dashboard/preflight) and in the MCP tool
+`aphrodel_preflight`.
+
+## Ask the owner for more room
+
+When a payment would pass the caps, the agent asks its owner instead of retrying:
+
+```ts
+import { requestApproval } from "@aphrodel/sdk";
+
+const { path } = await requestApproval(agent.wallet, { apiUrl: "https://api.aphrodel.me", chainId: 4663 }, {
+  kind: "increase",                                  // or "topup" (with amount) or "resume"
+  token: USDG,
+  perTx: 5_000_000n, perDay: 50_000_000n, floatMax: 20_000_000n,
+});
+// send `https://aphrodel.me${path}` to the owner
+```
+
+| Kind | What the owner approves |
+| :--- | :--- |
+| `increase` | Higher caps for one token; the raise then waits the policy's increase delay |
+| `topup` | Sending an amount of a capped token from the owner's wallet into the account |
+| `resume` | Resuming a paused session |
+
+The session signer signs the request (EIP-712, numbers and addresses only). The API checks the signer's session, builds
+the owner's call itself and keeps the request for 24 hours under a short link. The approval page shows the change in
+sentences with a fresh simulation, and offers the transaction only to the wallet that owns the account. MCP clients use
+`aphrodel_request_increase`, `aphrodel_request_topup` and `aphrodel_request_resume`, or the `ask_for_more_room` prompt.
