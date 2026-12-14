@@ -31,6 +31,37 @@ if (v.ok) {
 A check adds the agent's latest endpoint probe and is signed with EIP-712 (domain `Aphrodel Check`, verifying contract
 the attestor), so you can keep it as a record of what you saw when you served the request.
 
+## Gate a payment before it settles
+
+`payerGate` in the SDK reads the payer of an x402 payment with one free AphrodelLens read and returns `allow`, or the
+reasons it refuses: not an agent signer, a session that is not active, a signer that also owns its account, or no cap for
+the token being paid.
+
+```ts
+import { payerGate, payerGateMiddleware } from "@aphrodel/sdk";
+
+const d = await payerGate(req.headers["payment-signature"]);
+if (!d.allow) return res.status(403).json({ reasons: d.reasons });
+
+// Express or Connect, before the x402 middleware that settles
+app.use("/paid", payerGateMiddleware({ rules: { requireVerified: true } }));
+```
+
+Optional rules: `requireWithinFloat`, `requireVerified`, `requireEndpointsLive`, `requireDomainVerified`. Pass
+`check: { apiKey }` to decide from a signed check instead and keep that check as your record.
+
+## Verify a check
+
+Paste a check at [aphrodel.me/verify](https://aphrodel.me/verify), or run it on your own machine:
+
+```bash
+npx github:Aphrodelme/verify ./check.json     # exit code 0 when it passes
+npx github:Aphrodelme/verify 0xPAYING_ADDRESS  # the free on-chain reading
+```
+
+Both recover the signer under the `Aphrodel Check` domain on chain 4663 and the attestor (never the domain written in
+the file), confirm `AphrodelAttestor` lists it as a check signer, and check the validity window.
+
 ## Fields
 
 | Field | Meaning |

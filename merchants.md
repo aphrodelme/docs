@@ -31,6 +31,29 @@ for at least 120 seconds; with `maxTimeoutSeconds: 300` there is room for the re
 
 To know who paid, read the payer: see [Payer checks](checks.md).
 
+## Get found by agents
+
+Aphrodel's facilitator answers the x402 Bazaar list at `GET https://api.aphrodel.me/v1/x402/discovery/resources` and its
+search at `GET https://api.aphrodel.me/v1/x402/discovery/search?query=weather`. To be listed, declare your endpoint with
+the Bazaar extension in its 402, next to `accepts`:
+
+```ts
+import { declareDiscoveryExtension } from "@x402/extensions";
+
+const extensions = declareDiscoveryExtension({
+  method: "GET",
+  input: { city: "Lisbon" },
+  output: { example: { tempC: 17 } },
+});
+```
+
+Once a payment to the endpoint settles through Aphrodel, the facilitator fetches your live 402 and lists the endpoint
+when that 402 names the same payment address with the Bazaar extension. The listing uses the description and price your
+402 gives, and follows it as you change them. An endpoint leaves the list 30 days after its last settled payment.
+
+Merchants with a profile and USDG payments settled in the last 30 days are listed at
+`GET https://api.aphrodel.me/v1/merchants/active` and on [aphrodel.me/merchants](https://aphrodel.me/merchants).
+
 ## Forwarding
 
 Payments collect at your payment address. Aphrodel's keeper forwards the balance to your wallet once it reaches 10 USDG
