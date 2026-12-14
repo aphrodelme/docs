@@ -112,3 +112,37 @@ The session signer signs the request (EIP-712, numbers and addresses only). The 
 the owner's call itself and keeps the request for 24 hours under a short link. The approval page shows the change in
 sentences with a fresh simulation, and offers the transaction only to the wallet that owns the account. MCP clients use
 `aphrodel_request_increase`, `aphrodel_request_topup` and `aphrodel_request_resume`, or the `ask_for_more_room` prompt.
+
+## Alerts
+
+The owner of an account can hear about its agents the moment something happens. In
+[Dashboard, Agents](https://aphrodel.me/dashboard/agents), under Alerts, enter the account, sign one message from the
+owner's wallet (the sign-in lasts 24 hours) and add a webhook with the events it should receive:
+
+| Event | When |
+| :--- | :--- |
+| `approval-requested` | An agent asks its owner for more room |
+| `raise-proposed` | A raise of the caps is proposed on chain |
+| `raise-applied` | A proposed raise is applied |
+| `session-paused` | A session is paused |
+| `session-revoked` | A session, or every session of the account, is revoked |
+| `daily-80` | An agent reaches 80% of a token's daily cap |
+| `endpoint-down` | An agent's registered endpoints stop answering |
+
+An account holds up to five channels, and Test sends a sample alert that arrives within a few seconds. Each delivery is a JSON `POST` signed with
+the channel's secret, which is shown once when the channel is made. The `x-aphrodel-signature` header is
+`t=<unix time>,v1=<HMAC-SHA256 of "<t>.<raw body>">`; a retry keeps the same `id`, so a receiver can drop repeats.
+
+```ts
+import { verifyAlertSignature } from "@aphrodel/sdk";
+
+const ok = await verifyAlertSignature(process.env.ALERT_SECRET!, req.headers["x-aphrodel-signature"], rawBody);
+// false for a wrong secret, a changed body, or a timestamp older than five minutes
+```
+
+## Share an agent card
+
+Every active agent has a card at `https://aphrodel.me/card/<account>/<agentId>`: its status, whether it is verified,
+and its caps per payment, per day and in float, read from the lens when the page is opened. The link carries a share
+image drawn from the same read, and the agent page has a Share on X button.
+

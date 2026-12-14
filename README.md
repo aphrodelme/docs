@@ -5,9 +5,9 @@ who is paid by that agent read the limits behind the payment. These pages cover 
 
 | Page | For |
 | :--- | :--- |
-| [Agents and operators](agents.md) | Setting up an account, an agent and its policy; paying over x402 from the agent; preflight; asking the owner for more room |
+| [Agents and operators](agents.md) | Setting up an account, an agent and its policy; paying over x402 from the agent; preflight; asking the owner for more room; alerts; agent cards |
 | [Payer checks](checks.md) | Reading a paying address for free, or a signed check with an API key |
-| [Merchants](merchants.md) | A payment address, x402 prices, verify and settle, forwarding |
+| [Merchants](merchants.md) | A payment address, x402 prices, verify and settle, signed receipts, forwarding |
 | [Data](data.md) | Signed datasets on Robinhood Chain activity, call packs, MCP |
 | [Data providers](data-providers.md) | Listing an x402 data endpoint and getting paid per call |
 | [Community](community.md) | The Achievement Board and the policy template market |

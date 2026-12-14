@@ -31,6 +31,26 @@ for at least 120 seconds; with `maxTimeoutSeconds: 300` there is room for the re
 
 To know who paid, read the payer: see [Payer checks](checks.md).
 
+## Receipts
+
+Every payment the facilitator settles comes back with a signed receipt (the x402 `offer-receipt` extension, EIP-712).
+It names the network, the resource, the payer, the time and the settlement transaction, and it is signed by a check
+signer that `AphrodelAttestor` lists on chain, so anyone can check who signed it without trusting the API.
+
+```ts
+import { FacilitatorApi, receiptOf, verifyReceipt, APHRODEL_MAINNET } from "@aphrodel/sdk";
+
+const facilitator = new FacilitatorApi("https://api.aphrodel.me");
+const settled = await facilitator.settle({ x402Version: 2, paymentPayload, paymentRequirements });
+const receipt = receiptOf(settled) ?? (await facilitator.receipt(settled.transaction as `0x${string}`)).receipt;
+
+const check = await verifyReceipt(publicClient, APHRODEL_MAINNET.attestor, receipt, { onChain: true });
+// { ok: true, signer: "0x..." } once the signer is listed and the transaction succeeded
+```
+
+`GET /v1/x402/receipts/<transaction>` returns the same receipt later. Anyone can paste a transaction hash or a receipt
+file into [aphrodel.me/verify](https://aphrodel.me/verify) to check it in the browser.
+
 ## Get found by agents
 
 Aphrodel's facilitator answers the x402 Bazaar list at `GET https://api.aphrodel.me/v1/x402/discovery/resources` and its
