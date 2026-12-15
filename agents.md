@@ -87,6 +87,50 @@ if (!p.ok) console.log(p.results.find((r) => !r.ok)?.sentence);
 The same run is under "Test a payment" in [Dashboard, Agents](https://aphrodel.me/dashboard/agents), and in the MCP
 tool `aphrodel_preflight`.
 
+## Check the payee before paying
+
+Before paying an x402 resource, the agent can read the payee's public security card: the resource's site, or a
+contract address. The answer carries the card's overall security score and word, and its open critical and high
+findings. A payee that fails the rule is refused before anything is signed or topped up.
+
+```ts
+import { checkPayee } from "@aphrodel/sdk";
+
+const card = await checkPayee("https://api.example.com/v1/report");
+// card.found, card.score, card.word, card.critical, card.high
+
+// or let the agent refuse by itself (throws PayeeRefused)
+await agent.x402Fetch(url, {}, { payee: { rule: { minScore: 60, maxCritical: 0, maxHigh: 0 } } });
+```
+
+| Rule | Refuses |
+| :--- | :--- |
+| `maxCritical` (default 0) | A payee with more open critical findings |
+| `maxHigh` | A payee with more open high findings |
+| `minScore` | A payee scored under this number |
+| `requireCard` | A payee with no card |
+
+Over HTTP: `GET https://api.aphrodel.me/v1/payee/check?input=https://api.example.com`. In the MCP server,
+`aphrodel_check_payee` reads a card, and `APHRODEL_PAYEE_CHECK=1` makes `aphrodel_pay_x402` apply the rule set by
+`APHRODEL_PAYEE_MIN_SCORE`, `APHRODEL_PAYEE_MAX_CRITICAL`, `APHRODEL_PAYEE_MAX_HIGH` and `APHRODEL_PAYEE_REQUIRE_CARD`.
+The same check is under "Test a payment" in [Dashboard, Agents](https://aphrodel.me/dashboard/agents).
+
+## Pay per use through a channel
+
+For an API called many times, the agent can pay through an x402 `batch-settlement` channel instead of one transfer per
+call. It deposits USDG once into the x402 batch settlement contract (`0x4020074e9dF2ce1deE5A9C1b5c3f541D02a10003`, the
+same address on every chain), then signs a cumulative voucher with each request. The deposit comes from the float,
+inside the session caps, and is never larger than the limit the operator sets.
+
+```ts
+const res = await agent.x402Fetch(url, {}, { channel: { maxDeposit: 1_000_000n } }); // at most 1 USDG per channel
+```
+
+In the MCP server, `APHRODEL_CHANNEL_MAX_DEPOSIT=1` pays channel offers the same way. Unclaimed funds come back by a
+refund from the merchant, or by a timed withdrawal the signer starts and finishes after the channel's delay; vouchers
+the merchant claims before then stay paid. Channels opened through Aphrodel are listed at
+`GET https://api.aphrodel.me/v1/x402/channels?payer=<signer>`.
+
 ## Ask the owner for more room
 
 When a payment would pass the caps, the agent asks its owner instead of retrying:

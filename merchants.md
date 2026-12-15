@@ -31,6 +31,35 @@ for at least 120 seconds; with `maxTimeoutSeconds: 300` there is room for the re
 
 To know who paid, read the payer: see [Payer checks](checks.md).
 
+## Charge per use through channels
+
+For routes an agent calls many times, offer the x402 `batch-settlement` scheme next to `exact`. The agent deposits USDG
+once and signs a cumulative voucher with each request; you claim vouchers in batches and sweep them to your payment
+address, which forwards them less the merchant fee. Aphrodel's facilitator relays deposits, claims and sweeps and pays
+their gas; it holds no key that can sign a claim or a refund, so keep your own key for those.
+
+```ts
+import { HTTPFacilitatorClient, x402ResourceServer } from "@x402/core/server";
+import { BatchSettlementChannelManager, BatchSettlementEvmScheme } from "@x402/evm/batch-settlement/server";
+import { privateKeyToAccount } from "viem/accounts";
+
+const payTo = "<your Aphrodel payment address>";
+const claims = privateKeyToAccount(process.env.CLAIM_KEY); // signs your claims and refunds
+const scheme = new BatchSettlementEvmScheme(payTo, { receiverAuthorizerSigner: claims, withdrawDelay: 86_400 });
+const facilitator = new HTTPFacilitatorClient({ url: "https://api.aphrodel.me/v1/x402" });
+const server = new x402ResourceServer(facilitator).register("eip155:4663", scheme);
+// price a route in USDG with its EIP-712 domain, which the agent's deposit authorization signs
+const price = { amount: "10000", asset: USDG, extra: { name: "Global Dollar", version: "1" } }; // 0.01 USDG a call
+
+// claim vouchers and sweep them to your payment address every ten minutes
+const channels = new BatchSettlementChannelManager({ scheme, facilitator, receiver: payTo, token: USDG, network: "eip155:4663" });
+setInterval(() => channels.claimAndSettle(), 600_000);
+```
+
+The facilitator takes channels in USDG on chain 4663 only, to an Aphrodel payment address. Your channels are listed at
+`GET https://api.aphrodel.me/v1/x402/channels?payTo=<payment address>` and in
+[Dashboard, Merchant](https://aphrodel.me/dashboard/merchant).
+
 ## Receipts
 
 Every payment the facilitator settles comes back with a signed receipt (the x402 `offer-receipt` extension, EIP-712).
