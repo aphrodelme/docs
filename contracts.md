@@ -16,6 +16,8 @@ All on Robinhood Chain (chain ID 4663). Sources, tests and a byte-for-byte rebui
 | RewardPool | [`0x183c3688ef988Eb3d189eEb6206D0713600Fb9C5`](https://robinhoodchain.blockscout.com/address/0x183c3688ef988Eb3d189eEb6206D0713600Fb9C5) | Holds the USDG that achievements pay out |
 | AphAchievements | [`0x67Cf2a78F714dDe5ec7184A71770883bd4F68A1c`](https://robinhoodchain.blockscout.com/address/0x67Cf2a78F714dDe5ec7184A71770883bd4F68A1c) | The Achievement Board: achievements, claims, recipients |
 | VerifiedAgentVerifier | [`0x4f8324571128977f089e75be0b262bb394c25867`](https://robinhoodchain.blockscout.com/address/0x4f8324571128977f089e75be0b262bb394c25867) | Confirms a claimant owns an agent Aphrodel verified |
+| JobAchievementVerifier (hire) | [`0x1d78c4B8D51b5C203DC282DbFA24635ed620369E`](https://robinhoodchain.blockscout.com/address/0x1d78c4B8D51b5C203DC282DbFA24635ed620369E) | Confirms a claimant hired and paid a verified agent through the job escrow |
+| JobAchievementVerifier (review) | [`0xb3d6d5eA793FAFdFE124929B37c6FcD62adaB9fe`](https://robinhoodchain.blockscout.com/address/0xb3d6d5eA793FAFdFE124929B37c6FcD62adaB9fe) | The same check, plus a review of that agent from the claimant |
 | TemplateMarketUsdg | [`0xD1Dc4d984a0A2E81E8FdF7C2420f00594615eea8`](https://robinhoodchain.blockscout.com/address/0xD1Dc4d984a0A2E81E8FdF7C2420f00594615eea8) | Policy template listings and USDG sales, 20% to the treasury |
 
 ## Check them yourself
