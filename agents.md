@@ -208,7 +208,8 @@ or a job of the job escrow that paid the agent. Next to it you see the summary o
 
 - A review is a whole score from 0 to 100, sent from the address that paid (for an Aphrodel agent, its session signer),
   tagged `aphrodel-paid` with the settlement transaction or the job id it is about.
-- The registry refuses a review from the agent's own owner or operators.
+- The registry refuses a review from the agent's own owner or operators, and Aphrodel does not count a payer that
+  signs Aphrodel sessions for the same agent, for its owner's account, or for another agent with the same owner.
 - The API returns the list of paying clients with the scores, so anyone can read the same numbers from the registry with
   `getSummary`.
 
