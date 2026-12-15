@@ -225,6 +225,25 @@ const r = await paidReviews(812);   // r.paid.score, r.paid.reviews, r.paidClien
 Over HTTP: `GET https://api.aphrodel.me/v1/agents/812/reviews`. The same scores show on each agent's
 [policy page](https://aphrodel.me/agent/26692) and agent card.
 
+## Quantum-safe approvals
+
+An Aphrodel account is a Safe whose owner key is ECDSA. A quantum-safe approval adds a second signer that does not rest
+on elliptic curves: an SLH-DSA-SHA2-128s key (FIPS 205, hash-based), checked on chain by Aphrodel's SLH-DSA verifier
+(`0xcCb1Aeda3349153f62e3Fc0B70748E72378D443d`). The Aphrodel co-signer (`0xAb39f581C125Cb1CD5dAf49288E33664FC511049`)
+joins the Safe as an owner and the threshold becomes 2 of 2.
+
+- Every Safe transaction, and every signature the account gives through ERC-1271, needs your wallet and an SLH-DSA
+  signature by the key over that exact transaction or message.
+- Payments by your agents are unchanged: the session caps of the policy module still apply, and the session signer
+  needs no new key.
+- Only the key replaces the key (a rotation the current key signs).
+- Without the key, your wallet announces an exit. After 7 days, and for 7 days, the co-signer approves its own removal
+  and nothing else. The key cancels an exit at any time, alerts reach every channel of the account, and once Aphrodel's
+  quantum canary (`0x7b51f6e9CA836A1CCB36FcFc86B50824A99309D6`) has tripped, exits are closed.
+
+The SDK's `@aphrodel/sdk/pq` builds the key, the guard calls and the co-signed Safe signatures. The site's Quantum panel
+does the same in the browser tab, and `GET https://api.aphrodel.me/v1/pq/safes/<safe>` shows a Safe's standing.
+
 ## Ask the owner for more room
 
 When a payment would pass the caps, the agent asks its owner instead of retrying:
