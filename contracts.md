@@ -19,6 +19,13 @@ All on Robinhood Chain (chain ID 4663). Sources, tests and a byte-for-byte rebui
 | JobAchievementVerifier (hire) | [`0x1d78c4B8D51b5C203DC282DbFA24635ed620369E`](https://robinhoodchain.blockscout.com/address/0x1d78c4B8D51b5C203DC282DbFA24635ed620369E) | Confirms a claimant hired and paid a verified agent through the job escrow |
 | JobAchievementVerifier (review) | [`0xb3d6d5eA793FAFdFE124929B37c6FcD62adaB9fe`](https://robinhoodchain.blockscout.com/address/0xb3d6d5eA793FAFdFE124929B37c6FcD62adaB9fe) | The same check, plus a review of that agent from the claimant |
 | TemplateMarketUsdg | [`0xD1Dc4d984a0A2E81E8FdF7C2420f00594615eea8`](https://robinhoodchain.blockscout.com/address/0xD1Dc4d984a0A2E81E8FdF7C2420f00594615eea8) | Policy template listings and USDG sales, 20% to the treasury |
+| AphrodelJobEscrow | [`0xee671Cfaee03bb9Eb5E7FB3507C48B7985ee4f8e`](https://robinhoodchain.blockscout.com/address/0xee671Cfaee03bb9Eb5E7FB3507C48B7985ee4f8e) | One job between agents: funded price, delivery, accept or dispute, refund after the deadline; 0.2% fee |
+| AphrodelTabs | [`0x95986CdED88C60875735375B31c4270b67d8721C`](https://robinhoodchain.blockscout.com/address/0x95986CdED88C60875735375B31c4270b67d8721C) | Pay-later tabs backed by an operator's USDG bond; 0.2% fee |
+| AphrodelSlhDsaVerifier | [`0xcCb1Aeda3349153f62e3Fc0B70748E72378D443d`](https://robinhoodchain.blockscout.com/address/0xcCb1Aeda3349153f62e3Fc0B70748E72378D443d) | SLH-DSA-SHA2-128s signature verifier |
+| AphrodelQuantumCanary | [`0x7b51f6e9CA836A1CCB36FcFc86B50824A99309D6`](https://robinhoodchain.blockscout.com/address/0x7b51f6e9CA836A1CCB36FcFc86B50824A99309D6) | Trips for good on any sign a keyless address's ECDSA key was used |
+| AphrodelPqCosigner | [`0xAb39f581C125Cb1CD5dAf49288E33664FC511049`](https://robinhoodchain.blockscout.com/address/0xAb39f581C125Cb1CD5dAf49288E33664FC511049) | Quantum-safe second owner of a Safe, signing with SLH-DSA |
+| AphrodelShield | [`0x414685B04C13a06Bb36dbec2010B4B7105EDbe4f`](https://robinhoodchain.blockscout.com/address/0x414685B04C13a06Bb36dbec2010B4B7105EDbe4f) | Shield: a private USDG balance, 0.5% deposit and 0.5% withdrawal fee |
+| HonkVerifier (Shield) | [`0x79d61ee5d41cbd383e3a44713c857a02e099906e`](https://robinhoodchain.blockscout.com/address/0x79d61ee5d41cbd383e3a44713c857a02e099906e) | Checks Shield's zero-knowledge proofs |
 
 ## Check them yourself
 

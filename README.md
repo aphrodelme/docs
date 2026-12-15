@@ -10,6 +10,7 @@ who is paid by that agent read the limits behind the payment. These pages cover 
 | [Merchants](merchants.md) | A payment address, x402 prices, verify and settle, crawler toll, channels, signed receipts, forwarding |
 | [Data](data.md) | Signed datasets on Robinhood Chain activity, call packs, MCP |
 | [Data providers](data-providers.md) | Listing an x402 data endpoint and getting paid per call |
+| [Shield](shield.md) | A private USDG balance: deposit, send to another Shield account, withdraw to any address |
 | [Community](community.md) | The Achievement Board and the policy template market |
 | [Fees and prices](fees.md) | Every fee and price in one table |
 | [Contracts](contracts.md) | What each contract does, its address, and how to check it |
