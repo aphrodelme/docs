@@ -31,6 +31,30 @@ for at least 120 seconds; with `maxTimeoutSeconds: 300` there is room for the re
 
 To know who paid, read the payer: see [Payer checks](checks.md).
 
+## Charge AI crawlers per page
+
+The crawler toll sits in front of a website. People reach it as before; AI crawlers (GPTBot, ClaudeBot, PerplexityBot,
+CCBot and the others their operators publish) get an x402 402 and pay per page in USDG on Robinhood Chain to your
+payment address. The toll verifies the payment with the Aphrodel facilitator, fetches the page, settles, and returns it
+with `PAYMENT-RESPONSE`. Error pages are not charged.
+
+A ready Cloudflare Worker is in the SDK repository, [templates/crawler-toll](https://github.com/Aphrodelme/sdk/tree/main/templates/crawler-toll):
+set your wallet and the price of one page in `wrangler.toml`, point `routes` at your site, then `npm install` and
+`npx wrangler deploy`.
+
+```ts
+import { crawlerToll, tollConfigFromEnv } from "@aphrodel/sdk/toll";
+
+export default {
+  fetch: (request, env) => crawlerToll(tollConfigFromEnv(env), (r) => fetch(r))(request),
+};
+```
+
+`crawlerToll(config, origin)` is a plain `Request` to `Response` handler, so it also runs in Deno, Bun, Hono or Node.
+Check a deployed toll from [Merchant payments](https://aphrodel.me/merchants), or with
+`GET https://api.aphrodel.me/v1/toll/probe?url=https://your-site.com/a-page`, which requests the page as a crawler and
+says whether its 402 can be paid through Aphrodel.
+
 ## Charge per use through channels
 
 For routes an agent calls many times, offer the x402 `batch-settlement` scheme next to `exact`. The agent deposits USDG
