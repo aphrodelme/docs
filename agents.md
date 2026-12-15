@@ -68,6 +68,28 @@ const data = operatorCalls.openSession(agentId, signer.address, policy, consent)
 // submit `data` to the module from the Safe (execTransaction)
 ```
 
+## Write the policy in a sentence
+
+Write the agent's limits in plain words, for example "at most 2 dollars a call and 20 a day, keep 5 in the float, for
+two weeks". Aphrodel reads the sentence with Claude and drafts the caps the policy module takes: per payment, per day,
+float, how long the session lasts and how long a raise waits. Anything the sentence leaves out is filled with a stated
+default (in `assumed`), and anything the module cannot hold, such as a list of sites, is named in `notEnforceable`.
+
+With a signer, the draft is replayed over that signer's last 30 days: each top-up against the per-payment limit and the
+daily cap, each payment against the float, so you see what the new caps would have refused. Nothing is signed: you
+open or change the session yourself with the caps you choose.
+
+```ts
+import { draftPolicy } from "@aphrodel/sdk";
+
+const d = await draftPolicy("At most 2 dollars a call and 20 a day, for two weeks", { signer: SIGNER });
+// d.policy.perTx, d.policy.perDay, d.policy.floatMax (atomic USDG), d.policy.validDays, d.policy.increaseDelay (seconds)
+// d.assumed, d.notEnforceable, d.replay?.refused
+```
+
+Over HTTP: `POST https://api.aphrodel.me/v1/policy/draft` with a JSON body holding `text` (up to 600 characters) and,
+optionally, `signer`. Drafts are rate limited per address and per day. The same form is on the dashboard.
+
 ## Check a payment before it is signed
 
 `preflight()` runs what an agent is about to do against its session at the current block: 1 to 10 steps (a top up, an
